@@ -22,22 +22,15 @@ public class FolderUtil {
             Desktop.getDesktop().open(directory);
         } else {
             String absolutePath = directory.getAbsolutePath();
-            try {
-                switch (OS.current()) {
-                    case MACOS:
-                    case LINUX:
-                    case SOLARIS:
-                        Runtime.getRuntime().exec(new String[]{"/usr/bin/open", absolutePath});
-                        break;
-                    case WINDOWS:
-                        Runtime.getRuntime().exec(String.format("cmd.exe /C start \"Open file\" \"%s\"", absolutePath));
-                        break;
-                    default:
-                        Runtime.getRuntime().exec("file://" + absolutePath);
-                }
-            } catch (IOException exception) {
-                System.out.println("Couldn't open file");
-                exception.printStackTrace();
+            switch (OS.current()) {
+                case MACOS:
+                    Runtime.getRuntime().exec(new String[]{"/usr/bin/open", absolutePath});
+                    break;
+                case WINDOWS:
+                    Runtime.getRuntime().exec(new String[]{"rundll32", "url.dll,FileProtocolHandler", absolutePath});
+                    break;
+                default:
+                    Runtime.getRuntime().exec(new String[]{"xdg-open", absolutePath});
             }
         }
     }

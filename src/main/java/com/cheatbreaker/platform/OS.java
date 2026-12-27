@@ -31,6 +31,6 @@ public enum OS {
 
     public static OS current() {
         final String name = System.getProperty("os.name").toLowerCase();
-        return Arrays.stream(VALUES).filter(os -> os.names.contains(name)).findFirst().orElse(UNKNOWN);
+        return Arrays.stream(VALUES).filter(os -> os.names.stream().anyMatch(name::contains)).findFirst().orElse(UNKNOWN);
     }
 }
